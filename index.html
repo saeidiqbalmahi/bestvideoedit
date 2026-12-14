@@ -19,8 +19,13 @@
 <link rel="shortcut icon" href="assets/favicon.ico"/>
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"/>
 <meta name="theme-color" content="#150826"/>
+<link rel="manifest" href="assets/manifest.webmanifest"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Best Video Edit"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Best Video Edit","url":"https://bestvideoedit.com","description":"Video editing service for creators and brands worldwide","email":"bestvideoeditagency@gmail.com","logo":"https://bestvideoedit.com/assets/logo-mark.png"}
 </script>
@@ -304,10 +309,41 @@ select:hover,input[type=number]:hover,select:focus,input[type=number]:focus{bord
 .hero-sound-btn[aria-pressed="true"]:hover{color:#111}
 @media(max-width:640px){.hero-sound-btn{bottom:12px;top:auto;right:12px;width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%}.hero-sound-btn span{display:none}.hero .pill{max-width:100%;line-height:1.5}}
 @media(prefers-reduced-motion:reduce){.hero-sound-btn{transition:none}.hero-sound-btn:hover{transform:none}}
+/* === PWA INSTALL BUTTON — stays hidden until the browser offers install === */
+.install-btn{background:rgba(255,255,255,.12);border:1px solid rgba(245,184,27,.65);color:#fff;backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);font-family:Manrope,system-ui,sans-serif}
+.install-btn[hidden]{display:none!important}
+.install-btn svg{width:19px;height:19px;flex:none;fill:currentColor;display:block}
+.install-btn:hover{border-color:var(--gold);color:var(--gold2)}
+.install-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* === REGION SELECTOR + BANGLADESH / INDIA SECTIONS === */
+.region-bar{background:rgba(10,4,24,.72);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.region-bar-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0}
+.region-bar-label{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.region-switch{display:inline-flex;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px}
+.region-switch a{min-height:40px;display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px;color:#efe9fb}
+.region-switch a:hover{color:var(--gold2)}
+.region-switch a.active{background:var(--gold);color:#111}
+.region-switch a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.region-note{margin-left:auto;color:var(--muted);font-size:13px;font-weight:700}
+@media(max-width:700px){.region-note{display:none}.region-bar-label{width:100%}}
+.region-section{scroll-margin-top:130px}
+.region-panel{border-radius:28px;padding:38px 0 42px;border:1px solid rgba(255,255,255,.18);overflow:hidden;position:relative}
+.region-panel.bd{background:radial-gradient(700px 360px at 8% 0%,rgba(0,106,78,.45),transparent 55%),radial-gradient(700px 360px at 95% 10%,rgba(244,42,65,.30),transparent 55%),linear-gradient(180deg,rgba(16,42,34,.92),rgba(20,14,38,.94))}
+.region-panel.in{background:radial-gradient(700px 360px at 8% 0%,rgba(255,153,51,.34),transparent 55%),radial-gradient(700px 360px at 95% 10%,rgba(19,136,8,.32),transparent 55%),linear-gradient(180deg,rgba(38,26,52,.92),rgba(18,22,44,.94))}
+.region-panel .sec-head h2{max-width:760px}
+.region-panel p.lead{color:#efe9fb;font-size:17px;max-width:720px;margin:0 0 8px}
+.region-panel .card p{color:#eadcff}
+.pay-note{margin-top:18px;background:rgba(0,0,0,.38);border:1px dashed rgba(245,184,27,.5);border-radius:14px;padding:14px 18px;color:#efe9fb;font-size:14.5px}
+[lang="bn"],[lang="bn"] h1,[lang="bn"] h2,[lang="bn"] h3,[lang="bn"] button{font-family:"Noto Sans Bengali",Manrope,system-ui,sans-serif}
+[lang="hi"],[lang="hi"] h1,[lang="hi"] h2,[lang="hi"] h3,[lang="hi"] button{font-family:"Noto Sans Devanagari",Manrope,system-ui,sans-serif}
+[lang="bn"] h2,[lang="hi"] h2{letter-spacing:0;line-height:1.25}
+[lang="bn"] .amount,[lang="hi"] .amount{letter-spacing:0}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="#top"><img src="assets/logo-mark.png" alt="Best Video Edit logo — gold play button"/>BEST<span> VIDEO EDIT</span></a><nav class="navlinks"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#process">How It Works</a><a href="#faq">FAQ</a></nav><a class="btn btn-gold" href="#book" style="min-height:44px;padding:10px 18px">Get Free Test Edit →</a></div></header>
+<header><div class="wrap nav"><a class="logo" href="#top"><img src="assets/logo-mark.png" alt="Best Video Edit logo — gold play button"/>BEST<span> VIDEO EDIT</span></a><nav class="navlinks"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#bangladesh">Bangladesh ৳</a><a href="#india">India ₹</a><a href="#faq">FAQ</a></nav><a class="btn btn-gold" href="#book" style="min-height:44px;padding:10px 18px">Get Free Test Edit →</a></div></header>
+
+<div class="region-bar"><div class="wrap region-bar-in"><span class="region-bar-label">Choose your region</span><nav class="region-switch" aria-label="Choose your region — Global, Bangladesh or India pricing"><a href="#top" class="active" data-region-link="global">🌍 Global · $ USD</a><a href="#bangladesh" data-region-link="bangladesh">🇧🇩 বাংলাদেশ · ৳ টাকা</a><a href="#india" data-region-link="india">🇮🇳 भारत · ₹ रुपया</a></nav><span class="region-note">Same team &amp; quality — local language, local prices.</span></div></div>
 
 <main id="top">
 <div class="wrap hero">
@@ -323,7 +359,7 @@ select:hover,input[type=number]:hover,select:focus,input[type=number]:focus{bord
   <div class="hero-below">
     <span class="pill"><span class="dot"></span> Now accepting clients worldwide • USD pricing</span>
     <p>Best Video Edit is your dedicated editing team for YouTube, Shorts, Reels, TikTok, weddings, real estate, podcasts and brands. You film. We edit, caption, colour and deliver — in 24–48 hours.</p>
-    <div class="hero-cta"><a class="btn btn-gold" href="#book">Get a Free Test Edit</a><a class="btn btn-ghost" href="#pricing">See Pricing in USD ↓</a></div>
+    <div class="hero-cta"><a class="btn btn-gold" href="#book">Get a Free Test Edit</a><button type="button" class="btn install-btn" id="installAppBtn" hidden aria-label="Install the Best Video Edit app on this device"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>Install app</span></button><a class="btn btn-ghost" href="#pricing">See Pricing in USD ↓</a></div>
   </div>
   <div class="stats">
     <div class="stat"><b>24 hrs</b><span>Shorts / Reels / TikTok delivery</span></div>
@@ -459,6 +495,76 @@ select:hover,input[type=number]:hover,select:focus,input[type=number]:focus{bord
   </tbody></table></div>
 </div></section>
 
+<section id="bangladesh" class="region-section" lang="bn"><div class="wrap"><div class="region-panel bd"><div class="wrap">
+  <div class="kicker" style="color:#7ee2b8">🇧🇩 বাংলাদেশ — শুধু বাংলাদেশিদের জন্য</div>
+  <div class="sec-head"><h2>বাংলাদেশি ক্রিয়েটর ও ব্যবসার জন্য ভিডিও এডিটিং — দাম টাকায়।</h2></div>
+  <p class="lead">আপনি ভিডিও বানান, আমরা এডিট করি। Shorts, Reels, TikTok, YouTube, বিয়ের ফিল্ম, পডকাস্ট — সবকিছুই বাংলাদেশের জন্য কম দামে, একই ডেডিকেটেড এডিটর, ২৪–৪৮ ঘণ্টায় ডেলিভারি। প্রথম টেস্ট এডিট সম্পূর্ণ ফ্রি।</p>
+  <div class="grid3">
+    <article class="card"><h3>Shorts / Reels / TikTok</h3><p>ক্যাপশন, হুক, পাঞ্চ-ইন ও ট্রেন্ডিং সাউন্ডসহ ভাইরাল-রেডি শর্ট ভিডিও। ২৪ ঘণ্টায় ডেলিভারি।</p><div class="price-line">মাত্র <span>৳১,০০০ / ভিডিও</span></div></article>
+    <article class="card"><h3>YouTube ভিডিও এডিটিং</h3><p>টকিং-হেড, ভ্লগ, ফেসলেস ও ফাইন্যান্স চ্যানেলের জন্য রিটেনশন-ফোকাসড এডিট, B-roll, ক্যাপশন ও সাউন্ড ডিজাইন।</p><div class="price-line">মাত্র <span>৳৩,৫০০ / ভিডিও</span></div></article>
+    <article class="card"><h3>UGC ও সোশ্যাল অ্যাড</h3><p>বিক্রি বাড়ানোর জন্য হুক ভ্যারিয়েন্ট, ক্যাপশন ও CTAসহ ডিরেক্ট-রেসপন্স অ্যাড এডিট।</p><div class="price-line">মাত্র <span>৳১,৫০০ / অ্যাড</span></div></article>
+    <article class="card"><h3>মোশন গ্রাফিক্স ও VFX</h3><p>ইন্ট্রো, লোয়ার-থার্ড, অ্যানিমেটেড টাইটেল, লোগো অ্যানিমেশন ও কালার গ্রেডিং।</p><div class="price-line">মাত্র <span>৳২,০০০ / প্রজেক্ট</span></div></article>
+    <article class="card"><h3>রিয়েল এস্টেট ভিডিও</h3><p>ড্রোন ও ওয়াকথ্রু এডিট, ডে-টু-ডাস্ক, এজেন্ট ইন্ট্রোসহ Reels-এর জন্য ভার্টিক্যাল কাট ফ্রি।</p><div class="price-line">মাত্র <span>৳২,৫০০ / লিস্টিং</span></div></article>
+    <article class="card"><h3>পডকাস্ট এডিটিং</h3><p>মাল্টি-ক্যাম সুইচিং, পরিষ্কার অডিও, ক্যাপশন ও প্রতিটি এপিসোড থেকে ৩টি Shorts।</p><div class="price-line">মাত্র <span>৳৩,০০০ / এপিসোড</span></div></article>
+    <article class="card"><h3>বিয়ের ফিল্ম এডিটিং</h3><p>সিনেমাটিক হাইলাইট ফিল্ম, পুরো অনুষ্ঠানের কাট ও ৪৮ ঘণ্টায় টিজার।</p><div class="price-line">মাত্র <span>৳১২,০০০ / ফিল্ম</span></div></article>
+    <article class="card"><h3>কর্পোরেট ও কমার্শিয়াল</h3><p>এক্সপ্লেইনার, প্রোডাক্ট ডেমো, টেস্টিমোনিয়াল ও ব্র্যান্ড ফিল্ম।</p><div class="price-line">মাত্র <span>৳১৫,০০০ / প্রজেক্ট</span></div></article>
+    <article class="card" style="background:linear-gradient(180deg,rgba(245,184,27,.18),rgba(245,184,27,.07));border-color:rgba(245,184,27,.45)"><h3>আপনার টাইপ নেই?</h3><p>মিউজিক ভিডিও, ট্রাভেল ফিল্ম, কোর্স, গেমিং — ভিডিও হলেই আমরা এডিট করি। একটা র ক্লিপ পাঠান, ফ্রি টেস্ট এডিট নিন।</p><div class="price-line">ফ্রি টেস্ট <span>৳০ দিয়ে শুরু</span></div></article>
+  </div>
+  <div class="sec-head" style="margin-top:40px"><h2 style="font-size:clamp(26px,3.5vw,38px)">মাসিক প্ল্যান — নিয়মিত পোস্ট করলে আরও সাশ্রয়ী।</h2></div>
+  <div class="grid3">
+    <article class="card plan"><h3>Starter</h3><p>সাপ্তাহিক পোস্ট করা ক্রিয়েটরদের জন্য</p><div class="amount">৳৭,৫০০<span style="font-size:16px;color:var(--muted)">/মাস</span></div><ul><li>✓ মাসে ৮টি Shorts অথবা ২টি লম্বা ভিডিও</li><li>✓ ডেডিকেটেড এডিটর</li><li>✓ ৪৮ ঘণ্টায় ডেলিভারি</li><li>✓ ক্যাপশন + বেসিক মোশন গ্রাফিক্স</li><li>✓ ২ রাউন্ড রিভিশন</li></ul><a class="btn btn-ghost" href="https://wa.me/8801308552255?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%AB%E0%A7%8D%E0%A6%B0%E0%A6%BF%20%E0%A6%9F%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%8F%E0%A6%A1%E0%A6%BF%E0%A6%9F%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%20(Bangladesh%20Starter)" target="_blank" rel="noopener" style="width:100%">ফ্রি টেস্ট এডিট দিয়ে শুরু করুন</a></article>
+    <article class="card plan pop"><span class="badge">সবচেয়ে জনপ্রিয়</span><h3>Growth</h3><p>প্রতিদিন পোস্ট করা চ্যানেল ও ব্র্যান্ডের জন্য</p><div class="amount">৳১৮,০০০<span style="font-size:16px;color:var(--muted)">/মাস</span></div><ul><li>✓ মাসে ২০টি Shorts অথবা ৫টি লম্বা ভিডিও</li><li>✓ ডেডিকেটেড এডিটর + আর্ট ডিরেকশন</li><li>✓ Shorts ২৪ ঘণ্টায় ডেলিভারি</li><li>✓ থাম্বনেইল + হুক স্ট্র্যাটেজি</li><li>✓ আনলিমিটেড রিভিশন</li></ul><a class="btn btn-gold" href="https://wa.me/8801308552255?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%AB%E0%A7%8D%E0%A6%B0%E0%A6%BF%20%E0%A6%9F%E0%A7%87%E0%A6%B8%E0%A7%8D%E0%A6%9F%20%E0%A6%8F%E0%A6%A1%E0%A6%BF%E0%A6%9F%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%20(Bangladesh%20Growth)" target="_blank" rel="noopener" style="width:100%">ফ্রি টেস্ট এডিট দিয়ে শুরু করুন</a></article>
+    <article class="card plan"><h3>Scale</h3><p>ব্র্যান্ড, পডকাস্ট ও এজেন্সির জন্য</p><div class="amount">৳৪০,০০০<span style="font-size:16px;color:var(--muted)">/মাস</span></div><ul><li>✓ আনলিমিটেড Shorts, লম্বা ভিডিও ও পডকাস্ট রিকোয়েস্ট (একটি করে, প্রায়োরিটি)</li><li>✓ এডিটর + মোশন ডিজাইনার টিম</li><li>✓ একই দিনে Shorts ডেলিভারি সম্ভব</li><li>✓ সব প্ল্যাটফর্মের সাইজে ডেলিভারি</li><li>✓ বিয়ে/কর্পোরেট ফিল্মের দাম আলাদাভাবে ঠিক করা হয়</li></ul><a class="btn btn-ghost" href="https://wa.me/8801308552255?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Scale%20%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%95%E0%A6%A5%E0%A6%BE%20%E0%A6%AC%E0%A6%B2%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener" style="width:100%">WhatsApp-এ কথা বলুন</a></article>
+  </div>
+  <div class="steps" style="margin-top:36px">
+    <div class="card"><div class="step-num">০১</div><h3>ফুটেজ পাঠান</h3><p>Drive / Dropbox লিংক আর ২ মিনিটের ব্রিফ — স্টাইল, উদাহরণ, ডেডলাইন।</p></div>
+    <div class="card"><div class="step-num">০২</div><h3>২৪–৪৮ ঘণ্টায় এডিট</h3><p>আপনার ডেডিকেটেড এডিটর কাট, কালার, ক্যাপশন ও সাউন্ড মিক্স করে।</p></div>
+    <div class="card"><div class="step-num">০৩</div><h3>রিভিউ করুন</h3><p>টাইমস্ট্যাম্পসহ কমেন্ট করুন — পছন্দ না হওয়া পর্যন্ত রিভিশন।</p></div>
+    <div class="card"><div class="step-num">০৪</div><h3>সব সাইজে ডেলিভারি</h3><p>YouTube-এর জন্য 16:9, Shorts/Reels-এর জন্য 9:16, ক্যাপশন ফাইলসহ।</p></div>
+  </div>
+  <div style="margin-top:30px">
+    <div class="faq"><button>দাম কি সত্যিই টাকায়? <span>+</span></button><div>হ্যাঁ। বাংলাদেশের ক্লায়েন্টদের জন্য সব দাম টাকায় — Shorts মাত্র ৳১,০০০ থেকে শুরু। কোনো লুকানো খরচ নেই।</div></div>
+    <div class="faq"><button>পেমেন্ট কীভাবে করব? <span>+</span></button><div>কাজ শুরু করার আগে WhatsApp-এ পেমেন্টের বিস্তারিত নিশ্চিত করে দেওয়া হয়। ফ্রি টেস্ট এডিটের জন্য কোনো পেমেন্ট লাগে না।</div></div>
+    <div class="faq"><button>প্রথম এডিট কি সত্যিই ফ্রি? <span>+</span></button><div>হ্যাঁ — একটা শর্ট টেস্ট এডিট সম্পূর্ণ ফ্রি, কার্ড লাগে না। স্টাইল পছন্দ না হলে টাকা দিতে হবে না, ফাইলটাও আপনার।</div></div>
+  </div>
+  <div class="pay-note">💬 অর্ডার করতে বা প্রশ্ন থাকলে WhatsApp করুন: <a href="https://wa.me/8801308552255" target="_blank" rel="noopener" style="color:#ffdf7a;font-weight:800">+880 1308-552255</a> • ইমেইল: bestvideoeditagency@gmail.com</div>
+</div></div></div></section>
+
+<section id="india" class="region-section" lang="hi"><div class="wrap"><div class="region-panel in"><div class="wrap">
+  <div class="kicker" style="color:#ffb26b">🇮🇳 भारत — सिर्फ़ भारतीय ग्राहकों के लिए</div>
+  <div class="sec-head"><h2>भारतीय क्रिएटर्स और बिज़नेस के लिए वीडियो एडिटिंग — कीमत रुपये में।</h2></div>
+  <p class="lead">आप वीडियो बनाइए, एडिटिंग हम करेंगे। Shorts, Reels, TikTok, YouTube, शादी की फ़िल्म, Podcast — भारत के लिए ख़ास कम कीमत, वही डेडिकेटेड एडिटर, 24–48 घंटे में डिलीवरी। पहला टेस्ट एडिट बिल्कुल मुफ़्त है।</p>
+  <div class="grid3">
+    <article class="card"><h3>Shorts / Reels / TikTok</h3><p>कैप्शन, हुक, पंच-इन और ट्रेंडिंग साउंड के साथ वायरल-रेडी शॉर्ट वीडियो। 24 घंटे में डिलीवरी।</p><div class="price-line">सिर्फ़ <span>₹1,000 / वीडियो</span></div></article>
+    <article class="card"><h3>YouTube वीडियो एडिटिंग</h3><p>टॉकिंग-हेड, व्लॉग, फ़ेसलेस और फ़ाइनेंस चैनलों के लिए रिटेंशन-फ़ोकस्ड एडिट, B-roll, कैप्शन और साउंड डिज़ाइन।</p><div class="price-line">सिर्फ़ <span>₹4,000 / वीडियो</span></div></article>
+    <article class="card"><h3>UGC और सोशल ऐड</h3><p>बिक्री बढ़ाने के लिए हुक वेरिएंट, कैप्शन और CTA के साथ डायरेक्ट-रिस्पॉन्स ऐड एडिट।</p><div class="price-line">सिर्फ़ <span>₹1,500 / ऐड</span></div></article>
+    <article class="card"><h3>मोशन ग्राफ़िक्स और VFX</h3><p>इंट्रो, लोअर-थर्ड, एनिमेटेड टाइटल, लोगो एनिमेशन और कलर ग्रेडिंग।</p><div class="price-line">सिर्फ़ <span>₹2,000 / प्रोजेक्ट</span></div></article>
+    <article class="card"><h3>रियल एस्टेट वीडियो</h3><p>ड्रोन और वॉकथ्रू एडिट, डे-टू-डस्क, एजेंट इंट्रो के साथ Reels के लिए वर्टिकल कट मुफ़्त।</p><div class="price-line">सिर्फ़ <span>₹2,500 / लिस्टिंग</span></div></article>
+    <article class="card"><h3>Podcast एडिटिंग</h3><p>मल्टी-कैम स्विचिंग, साफ़ ऑडियो, कैप्शन और हर एपिसोड से 3 Shorts।</p><div class="price-line">सिर्फ़ <span>₹3,000 / एपिसोड</span></div></article>
+    <article class="card"><h3>शादी की फ़िल्म एडिटिंग</h3><p>सिनेमैटिक हाइलाइट फ़िल्म, पूरा समारोह कट और 48 घंटे में टीज़र।</p><div class="price-line">सिर्फ़ <span>₹15,000 / फ़िल्म</span></div></article>
+    <article class="card"><h3>कॉर्पोरेट और कमर्शियल</h3><p>एक्सप्लेनर, प्रोडक्ट डेमो, टेस्टिमोनियल और ब्रांड फ़िल्म।</p><div class="price-line">सिर्फ़ <span>₹20,000 / प्रोजेक्ट</span></div></article>
+    <article class="card" style="background:linear-gradient(180deg,rgba(245,184,27,.18),rgba(245,184,27,.07));border-color:rgba(245,184,27,.45)"><h3>आपका टाइप नहीं मिला?</h3><p>म्यूज़िक वीडियो, ट्रैवल फ़िल्म, कोर्स, गेमिंग — वीडियो हो तो हम एडिट करते हैं। एक रॉ क्लिप भेजिए, मुफ़्त टेस्ट एडिट लीजिए।</p><div class="price-line">मुफ़्त टेस्ट <span>₹0 से शुरू</span></div></article>
+  </div>
+  <div class="sec-head" style="margin-top:40px"><h2 style="font-size:clamp(26px,3.5vw,38px)">मासिक प्लान — नियमित पोस्ट करने पर और बचत।</h2></div>
+  <div class="grid3">
+    <article class="card plan"><h3>Starter</h3><p>हर हफ़्ते पोस्ट करने वाले क्रिएटर्स के लिए</p><div class="amount">₹8,000<span style="font-size:16px;color:var(--muted)">/महीना</span></div><ul><li>✓ महीने में 8 Shorts या 2 लंबे वीडियो</li><li>✓ डेडिकेटेड एडिटर</li><li>✓ 48 घंटे में डिलीवरी</li><li>✓ कैप्शन + बेसिक मोशन ग्राफ़िक्स</li><li>✓ 2 राउंड रिविज़न</li></ul><a class="btn btn-ghost" href="https://wa.me/8801308552255?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%AE%E0%A5%81%E0%A4%AB%E0%A4%BC%E0%A5%8D%E0%A4%A4%20%E0%A4%9F%E0%A5%87%E0%A4%B8%E0%A5%8D%E0%A4%9F%20%E0%A4%8F%E0%A4%A1%E0%A4%BF%E0%A4%9F%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%20(India%20Starter)" target="_blank" rel="noopener" style="width:100%">मुफ़्त टेस्ट एडिट से शुरू करें</a></article>
+    <article class="card plan pop"><span class="badge">सबसे लोकप्रिय</span><h3>Growth</h3><p>रोज़ पोस्ट करने वाले चैनलों और ब्रांडों के लिए</p><div class="amount">₹20,000<span style="font-size:16px;color:var(--muted)">/महीना</span></div><ul><li>✓ महीने में 20 Shorts या 5 लंबे वीडियो</li><li>✓ डेडिकेटेड एडिटर + आर्ट डायरेक्शन</li><li>✓ Shorts 24 घंटे में डिलीवरी</li><li>✓ थंबनेल + हुक स्ट्रैटेजी</li><li>✓ अनलिमिटेड रिविज़न</li></ul><a class="btn btn-gold" href="https://wa.me/8801308552255?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%AE%E0%A5%81%E0%A4%AB%E0%A4%BC%E0%A5%8D%E0%A4%A4%20%E0%A4%9F%E0%A5%87%E0%A4%B8%E0%A5%8D%E0%A4%9F%20%E0%A4%8F%E0%A4%A1%E0%A4%BF%E0%A4%9F%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%20(India%20Growth)" target="_blank" rel="noopener" style="width:100%">मुफ़्त टेस्ट एडिट से शुरू करें</a></article>
+    <article class="card plan"><h3>Scale</h3><p>ब्रांडों, Podcast और एजेंसियों के लिए</p><div class="amount">₹45,000<span style="font-size:16px;color:var(--muted)">/महीना</span></div><ul><li>✓ अनलिमिटेड Shorts, लंबे वीडियो और Podcast रिक्वेस्ट (एक बार में एक, प्रायोरिटी)</li><li>✓ एडिटर + मोशन डिज़ाइनर टीम</li><li>✓ उसी दिन Shorts डिलीवरी संभव</li><li>✓ सभी प्लेटफ़ॉर्म साइज़ में डिलीवरी</li><li>✓ शादी/कॉर्पोरेट फ़िल्म की कीमत अलग से तय होती है</li></ul><a class="btn btn-ghost" href="https://wa.me/8801308552255?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20Scale%20%E0%A4%AA%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%A8%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AC%E0%A4%BE%E0%A4%A4%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A5%80%20%E0%A4%B9%E0%A5%88" target="_blank" rel="noopener" style="width:100%">WhatsApp पर बात करें</a></article>
+  </div>
+  <div class="steps" style="margin-top:36px">
+    <div class="card"><div class="step-num">01</div><h3>फ़ुटेज भेजिए</h3><p>Drive / Dropbox लिंक और 2 मिनट का ब्रीफ़ — स्टाइल, उदाहरण, डेडलाइन।</p></div>
+    <div class="card"><div class="step-num">02</div><h3>24–48 घंटे में एडिट</h3><p>आपका डेडिकेटेड एडिटर कट, कलर, कैप्शन और साउंड मिक्स करता है।</p></div>
+    <div class="card"><div class="step-num">03</div><h3>रिव्यू कीजिए</h3><p>टाइमस्टैम्प के साथ कमेंट कीजिए — पसंद आने तक रिविज़न।</p></div>
+    <div class="card"><div class="step-num">04</div><h3>सभी साइज़ में डिलीवरी</h3><p>YouTube के लिए 16:9, Shorts/Reels के लिए 9:16, कैप्शन फ़ाइल के साथ।</p></div>
+  </div>
+  <div style="margin-top:30px">
+    <div class="faq"><button>क्या कीमत सच में रुपये में है? <span>+</span></button><div>हाँ। भारतीय ग्राहकों के लिए सभी कीमतें रुपये में हैं — Shorts सिर्फ़ ₹1,000 से शुरू। कोई छिपा हुआ शुल्क नहीं।</div></div>
+    <div class="faq"><button>पेमेंट कैसे करूँ? <span>+</span></button><div>काम शुरू करने से पहले WhatsApp पर पेमेंट की पूरी जानकारी कन्फ़र्म कर दी जाती है। मुफ़्त टेस्ट एडिट के लिए कोई पेमेंट नहीं लगता।</div></div>
+    <div class="faq"><button>क्या पहला एडिट सच में मुफ़्त है? <span>+</span></button><div>हाँ — एक शॉर्ट टेस्ट एडिट बिल्कुल मुफ़्त, कोई कार्ड नहीं चाहिए। स्टाइल पसंद न आए तो कुछ नहीं देना, फ़ाइल भी आपकी।</div></div>
+  </div>
+  <div class="pay-note">💬 ऑर्डर करने या सवाल पूछने के लिए WhatsApp करें: <a href="https://wa.me/8801308552255" target="_blank" rel="noopener" style="color:#ffdf7a;font-weight:800">+880 1308-552255</a> • ईमेल: bestvideoeditagency@gmail.com</div>
+</div></div></div></section>
+
 <section id="faq"><div class="wrap">
   <div class="kicker">FAQ</div><div class="sec-head"><h2>Questions creators ask before they start.</h2></div>
   <div id="faqList">
@@ -490,7 +596,7 @@ select:hover,input[type=number]:hover,select:focus,input[type=number]:focus{bord
 <footer><div class="wrap"><div class="foot-grid">
 <div><a class="logo" href="#top" style="color:#fff"><img src="assets/logo-mark.png" alt="Best Video Edit logo — gold play button"/>BEST<span> VIDEO EDIT</span></a><p>Video editing service for creators & brands worldwide.<br/>bestvideoedit.com • bestvideoeditagency@gmail.com<br/>Domain on Spaceship • Pricing in USD</p><div class="social-row" aria-label="Follow Best Video Edit on social media"><a class="social-btn" href="https://www.facebook.com/bestvideoeditingagency" target="_blank" rel="noopener noreferrer" aria-label="Best Video Edit on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span>Facebook</span></a><a class="social-btn" href="https://www.youtube.com/@bestvideoeditingagency" target="_blank" rel="noopener noreferrer" aria-label="Best Video Edit on YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span></a><a class="social-btn" href="https://www.tiktok.com/@bestvideoeditingagency" target="_blank" rel="noopener noreferrer" aria-label="Best Video Edit on TikTok (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg><span>TikTok</span></a></div></div>
 <div><b style="color:#fff">Services</b><a href="#services">YouTube Editing</a><a href="#services">Short-Form Editing</a><a href="#services">Wedding Editing</a><a href="#services">Real Estate Editing</a><a href="#services">Podcast Editing</a></div>
-<div><b style="color:#fff">Company</b><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#process">How It Works</a></div>
+<div><b style="color:#fff">Company</b><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#process">How It Works</a><a href="#bangladesh">🇧🇩 Bangladesh — ৳ টাকা</a><a href="#india">🇮🇳 India — ₹ रुपया</a></div>
 <div><b style="color:#fff">Get Started</b><a href="#book">Free Test Edit</a><a href="#pricing">Price Calculator</a><a href="#faq">FAQ</a></div>
 </div><p style="margin-top:28px;border-top:1px solid var(--line);padding-top:18px">© 2026 Best Video Edit — bestvideoedit.com. All rights reserved. Built to rank niche by niche: YouTube, Shorts, Wedding, Real Estate, Podcast & Corporate video editing.</p></div></footer>
 
@@ -775,6 +881,68 @@ document.getElementById('bookForm').addEventListener('submit',function(e){
       });
     },{threshold:[0,0.35,1]});
     heroObserver.observe(video);
+  }
+})();
+</script>
+<script>
+// PWA — register the service worker and offer "Install app" only when the
+// browser itself offers installation (beforeinstallprompt). Where install
+// is never offered (e.g. iOS Safari, or the app is already installed) the
+// button simply never appears and nothing else on the page changes.
+(function(){
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      /* The worker lives at the site root (sw.js) so its scope covers
+         the whole site, including the homepage / start_url. On hosts
+         that only serve this page plus its assets folder, fall back to
+         the identical copy under assets/ so a worker still registers. */
+      navigator.serviceWorker.register('sw.js').catch(function(){
+        return navigator.serviceWorker.register('assets/sw.js');
+      }).catch(function(){});
+    });
+  }
+  var installBtn=document.getElementById('installAppBtn');
+  if(!installBtn)return;
+  var deferredInstall=null;
+  var alreadyApp=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if(alreadyApp)return;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();
+    deferredInstall=e;
+    installBtn.hidden=false;
+  });
+  installBtn.addEventListener('click',function(){
+    if(!deferredInstall)return;
+    var installEvent=deferredInstall;
+    deferredInstall=null;
+    installBtn.hidden=true;
+    /* Show the browser's own install UI for the captured event. */
+    var showInstallUI=installEvent.prompt;
+    if(showInstallUI)showInstallUI.call(installEvent);
+    if(installEvent.userChoice&&installEvent.userChoice.then){
+      installEvent.userChoice.then(function(){},function(){});
+    }
+  });
+  window.addEventListener('appinstalled',function(){
+    deferredInstall=null;
+    installBtn.hidden=true;
+  });
+})();
+</script>
+<script>
+// Region selector — highlight the region the visitor chose / is viewing.
+(function(){
+  var links=document.querySelectorAll('[data-region-link]');
+  if(!links.length)return;
+  function setActive(key){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('data-region-link')===key);});}
+  links.forEach(function(a){a.addEventListener('click',function(){setActive(a.getAttribute('data-region-link'));});});
+  if('IntersectionObserver' in window){
+    var seen={};
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting)seen[en.target.id]=en.intersectionRatio;else delete seen[en.target.id];});
+      if(seen['india'])setActive('india');else if(seen['bangladesh'])setActive('bangladesh');else setActive('global');
+    },{rootMargin:'-30% 0px -55% 0px'});
+    ['bangladesh','india'].forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});
   }
 })();
 </script>
